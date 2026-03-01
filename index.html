@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Loja Oficial - Nova York City LTDA.</title>
+
+<style>
+body{margin:0;font-family:Arial, Helvetica, sans-serif;background:#f1f4f9;}
+header{background:#1565c0;color:white;padding:20px;text-align:center;font-size:24px;font-weight:bold;}
+.container{max-width:500px;margin:60px auto;background:white;padding:30px;border-radius:12px;box-shadow:0 5px 20px rgba(0,0,0,0.1);text-align:center;}
+input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:15px;}
+.pix-box{background:#e3f2fd;padding:15px;border-radius:8px;margin:15px 0;font-weight:bold;color:#0d47a1;}
+button{background:#1565c0;color:white;padding:12px;width:100%;border:none;border-radius:8px;font-size:16px;cursor:pointer;transition:0.3s;}
+button:hover{background:#0d47a1;}
+.total{font-size:18px;margin:15px 0;font-weight:bold;}
+.aviso{font-size:12px;color:#666;margin-top:10px;}
+</style>
+</head>
+
+<body>
+
+<header>LOJA OFICIAL - NOVA YORK CITY LTDA.</header>
+
+<div class="container">
+
+<h1>SHOPPING CASH</h1>
+<p>1 Real = 1 Cash (Cash é a moeda da cidade)</p>
+<p class="aviso">Preencha tudo corretamente para que não tenha erro.</p>
+
+<h4>DADOS PESSOAIS:</h4>
+
+<input type="text" id="nomecompleto" placeholder="Nome Completo">
+<input type="text" id="iddiscord" placeholder="ID do Discord">
+<input type="text" id="email" placeholder="Informe seu Email">
+<input type="text" id="cpf" placeholder="Informe seu CPF">
+<input type="text" id="telefone" placeholder="Informe seu Número">
+
+<h4>INFORMAÇÕES DO JOGO:</h4>
+
+<input type="text" id="nick" placeholder="Nick do jogo">
+<input type="text" id="idconta" placeholder="ID do jogo">
+<input type="number" id="cash" placeholder="Informe a quantidade de Cash" oninput="calcular()">
+
+<div class="total">Total a pagar: R$ <span id="valor">0</span></div>
+
+<p class="aviso">Escaneie o QRcode para ter acesso direto a chave PIX.</p>
+
+
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=Em construção" alt="QR Pix">
+
+<div class="pix-box">
+CHAVE PIX: Em Construção
+</div>
+
+<button onclick="comprar()">Enviar pedido</button>
+
+<p class="aviso">
+Após pagar o PIX, clique no botão acima.<br>
+As informações serão enviadas para verificação da STAFF, eles enviarão mensagem no seu privado para a confirmação da compra.
+</p>
+
+</div>
+
+<script>
+const webhookURL = "https://discord.com/api/webhooks/1477744047991816193/jb9YgwaCPWRNdFgBTpgDbk7OvCLaP-PVy-IIoNgCd_iCzg1K1a5vB1aAQbsaWyn_nVut";
+
+function calcular(){
+    let cash = document.getElementById("cash").value;
+    document.getElementById("valor").innerText = cash ? cash : 0;
+}
+
+function comprar(){
+    let nomecompleto = document.getElementById("nomecompleto").value;
+    let iddiscord = document.getElementById("iddiscord").value;
+    let email = document.getElementById("email").value;
+    let cpf = document.getElementById("cpf").value;
+    let telefone = document.getElementById("telefone").value;
+    let nick = document.getElementById("nick").value;
+    let idconta = document.getElementById("idconta").value;
+    let cash = document.getElementById("cash").value;
+
+    if(!nomecompleto || !iddiscord || !email || !cpf || !telefone || !nick || !idconta || !cash){
+        alert("Preencha todos os campos!");
+        return;
+    }
+
+    fetch(webhookURL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            content:
+            "💰 NOVA COMPRA - NOVA YORK CITY RP\n\n" +
+            "👤 Nome Completo: " + nomecompleto + "\n" +
+            "🤖 Discord: " + "<@" + iddiscord + ">" + "\n" +
+            "📧 Email: " + "||" + email + "||" + "\n" +
+            "🪪 CPF: " + "||" + cpf + "||" + "\n" +
+            "📞 Telefone: " + "||" + telefone + "||" + "\n" +
+            "👤 Nick: " + nick + "\n" +
+            "🆔 ID Conta: " + idconta + "\n" +
+            "💵 Cash: " + cash + "\n" +
+            "💰 Valor: R$ " + cash + "\n\n" +
+            "⚠️ Aguardando verificação manual da Staff."
+        })
+    });
+
+    alert("Pedido enviado! Aguarde a confirmação da staff.");
+}
+</script>
+
+</body>
+</html>
